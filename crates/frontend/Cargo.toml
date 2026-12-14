@@ -1,0 +1,21 @@
+[package]
+name = "frontend"
+description = "Application de l'émulateur : fenêtre, interface, son et manettes"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+# Le binaire s'appelle `emu-nin` (c'est le nom que l'utilisateur lance).
+[[bin]]
+name = "emu-nin"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+eframe.workspace = true
+env_logger.workspace = true
+log.workspace = true
+
+[lints]
+workspace = true

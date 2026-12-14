@@ -1,0 +1,12 @@
+[package]
+name = "arm"
+description = "Interpréteur de processeurs ARM (ARMv4T, extensible ARMv5TE/ARMv6K)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[lints]
+workspace = true

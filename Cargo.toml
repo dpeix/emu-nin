@@ -1,0 +1,48 @@
+# Workspace Cargo : regroupe toutes les crates du projet.
+# Chaque crate vit dans `crates/` ; voir CLAUDE.md pour le rôle de chacune.
+[workspace]
+resolver = "3"
+members = [
+    "crates/common",
+    "crates/arm",
+    "crates/gba",
+    "crates/frontend",
+    "crates/headless",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+
+# Versions centralisées : chaque crate écrit `xxx.workspace = true`.
+[workspace.dependencies]
+anyhow = "1.0.105"
+eframe = "0.38.0"
+env_logger = "0.11.13"
+log = "0.4.35"
+
+# Sans optimisation, un émulateur est des dizaines de fois trop lent :
+# on optimise un peu même en debug (CLAUDE.md, section Performance).
+[profile.dev]
+opt-level = 1
+
+# Les dépendances (egui, wgpu…) sont compilées optimisées même en debug :
+# elles changent rarement, donc ce coût n'est payé qu'une fois.
+[profile.dev.package."*"]
+opt-level = 2
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# Règles de lint communes à toutes les crates (chaque crate écrit `[lints] workspace = true`).
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+# Interdit unwrap()/expect() hors des tests : une donnée externe (ROM, fichier,
+# config) ne doit jamais faire planter l'application (CLAUDE.md).
+unwrap_used = "warn"
+expect_used = "warn"

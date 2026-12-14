@@ -1,0 +1,31 @@
+# Fichiers compilés par Cargo
+/target/
+
+# ROMs de test téléchargées par tests/fetch-roms.sh (jamais versionnées)
+/tests/roms/
+
+# Aucune ROM, aucun BIOS, aucun firmware ni aucune sauvegarde dans le dépôt
+# (voir CLAUDE.md, section Légal).
+*.gba
+*.agb
+*.nds
+*.dsi
+*.3ds
+*.cci
+*.cxi
+*.cia
+*.3dsx
+*.app
+*.bin
+*.rom
+*.sav
+*.sav.bak
+*.ss[0-9]
+*.zip
+*.7z
+
+# Fichiers propres aux éditeurs et aux systèmes
+.DS_Store
+.idea/
+.vscode/
+*.swp

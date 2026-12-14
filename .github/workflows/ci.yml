@@ -1,0 +1,65 @@
+# Intégration continue : à chaque push et pull request, on vérifie sur les
+# 3 systèmes que le projet est formaté, sans avertissement clippy, qu'il
+# compile et que ses tests passent. Un binaire release est publié en artefact.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+# Si un nouveau push arrive sur la même branche, l'ancienne exécution est annulée.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  check:
+    name: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+
+      # rustup lit rust-toolchain.toml et installe la version épinglée.
+      - name: Installer Rust
+        run: rustup show active-toolchain || rustup toolchain install
+
+      - name: Dépendances système (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake pkg-config libasound2-dev libudev-dev \
+            libxkbcommon-dev libwayland-dev libx11-dev libxcursor-dev libxrandr-dev libxi-dev
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Format
+        run: cargo fmt --all --check
+
+      - name: Clippy
+        run: cargo clippy --workspace --all-targets -- -D warnings
+
+      - name: Tests
+        run: cargo test --workspace
+
+      - name: Build release
+        run: cargo build --release -p frontend
+
+      - name: Publier le binaire
+        uses: actions/upload-artifact@v7
+        with:
+          name: emu-nin-${{ runner.os }}
+          path: |
+            target/release/emu-nin
+            target/release/emu-nin.exe
+          if-no-files-found: error

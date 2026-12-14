@@ -1,0 +1,6 @@
+# Version de Rust épinglée : tout le monde (toi, la CI, Docker) compile
+# avec exactement la même version. rustup la télécharge automatiquement.
+[toolchain]
+channel = "1.100"
+components = ["clippy", "rustfmt"]
+profile = "minimal"

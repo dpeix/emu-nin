@@ -1,0 +1,4 @@
+# Dans les tests, unwrap()/expect() sont acceptables : un test qui échoue
+# doit justement s'arrêter net avec un message.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
