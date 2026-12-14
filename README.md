@@ -2,7 +2,7 @@
 
 Émulateur Nintendo multi-consoles écrit en Rust : Game Boy Advance d'abord, puis Nintendo DS et Nintendo 3DS.
 
-> **État actuel : jalon 0.** La fenêtre s'ouvre et affiche une mire de test. Aucune console n'est encore émulée.
+> **État actuel : jalon 1.** La fenêtre s'ouvre et affiche une mire de test. Le socle commun (trait `Console`, entrées, détection des ROMs, en-tête des save states) est en place ; aucune console n'est encore émulée.
 
 Le dépôt ne contient et ne télécharge **aucune ROM commerciale, aucun BIOS, aucun firmware et aucune clé**.
 

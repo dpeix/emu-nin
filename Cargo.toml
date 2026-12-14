@@ -22,6 +22,7 @@ anyhow = "1.0.105"
 eframe = "0.38.0"
 env_logger = "0.11.13"
 log = "0.4.35"
+thiserror = "2.0.21"
 
 # Sans optimisation, un émulateur est des dizaines de fois trop lent :
 # on optimise un peu même en debug (CLAUDE.md, section Performance).
